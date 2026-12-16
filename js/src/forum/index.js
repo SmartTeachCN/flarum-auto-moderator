@@ -1,0 +1,5 @@
+import registerModels from "../common/registerModels";
+
+app.initializers.add("nodeloc/flarum-auto-moderator", () => {
+  registerModels();
+});

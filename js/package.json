@@ -1,0 +1,14 @@
+{
+  "name": "@nodeloc/flarum-auto-moderator",
+  "version": "0.1.0",
+  "private": true,
+  "devDependencies": {
+    "flarum-webpack-config": "3.0.7",
+    "webpack": "5.104.1",
+    "webpack-cli": "5.1.4"
+  },
+  "scripts": {
+    "dev": "webpack --mode development --watch",
+    "build": "webpack --mode production"
+  }
+}

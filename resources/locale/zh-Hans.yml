@@ -1,0 +1,79 @@
+nodeloc-auto-moderator:
+  admin:
+    action_drivers:
+      activate_email: 验证邮箱
+      add_to_group: 加入用户组
+      remove_from_group: 移出用户组
+      suspend: 封禁用户
+      unsuspend: 解除封禁
+    metric_drivers:
+      discussions_entered: 已浏览讨论数
+      discussions_participated: 已参与讨论数
+      discussions_started: 已发起讨论数
+      posts_made: 评论数
+      likes_given: 已点赞数
+      likes_received: 获赞数
+      best_answers: 最佳回复数
+      moderator_strikes: 警告分数
+    requirement_drivers:
+      email_confirmed: 邮箱已验证
+      in_group: 属于用户组
+      suspended: 正在封禁中
+      email_matches_regex: 邮箱匹配正则表达式
+    in_group_settings:
+      regex: 邮箱正则表达式（不含两侧斜线）
+    group_selector:
+      placeholder: 选择用户组
+    suspend_selector:
+      days: 封禁天数
+      indefinitely: 永久封禁
+    criterion_status:
+      heading: 规则状态
+      invalid: 此规则无效。请检查下方驱动及设置；无效规则不会执行，也不会改写已有匹配。
+      no_actions: 此规则尚未设置动作。获得或失去匹配时不会执行管理操作。
+      no_metrics_or_reqs: 此规则没有指标或条件，所有用户都将匹配。
+      valid: 此规则有效。
+      action_validation_errors: 动作设置错误：
+      requirement_validation_errors: 条件设置错误：
+    criterion_page:
+      driver_missing_ext: 此驱动需要的扩展尚未启用。
+      back: 返回规则列表
+      name_label: 名称
+      icon_label: 图标
+      description_label: 说明
+      new_criterion: 创建规则
+      negated: 取反
+      loading: => core.ref.loading
+      delete_button: => core.ref.delete
+      metrics_and_requirements_label: 指标与条件
+      metrics_and_requirements_help: 指标限定数值范围，条件判断是否满足要求。所有指标及条件都满足时才会匹配。
+      metrics_heading: 指标
+      requirements_heading: 条件
+      add_metric: 添加指标
+      actions_label: 自动管理动作
+      actions_help: 首次获得匹配时执行获得动作；失去匹配时执行失去动作。持续匹配不会重复执行。
+      actions_on_gain_heading: 获得匹配时
+      actions_on_loss_heading: 失去匹配时
+      add_action: 添加动作
+    undefined_driver_item:
+      text: '未定义驱动：<strong>{driverName}</strong>。请启用对应扩展或移除此驱动；已有快照不会被当成新的奖励。'
+    automoderator_page:
+      criterion_invalid: 此规则无效，请检查设置。
+      list_heading: 自动管理规则
+      create_criterion_button: 创建规则
+    automoderator_instructions:
+      header: 规则执行说明
+      text: |
+        <li>所有指标与条件满足时获得匹配，不再满足时失去匹配。仅在这两种转换时执行动作；已有匹配不会补发奖励。</li>
+        <li>指标支持上下界，-1 表示无界；条件可取反。登录会检查全部有效规则，其他事件只检查相关规则。</li>
+        <li>同一次检查先执行失去动作，再执行获得动作。删除规则不会对已有匹配执行失去动作。</li>
+        <li>封禁中不能自动晋组；内建用户组不能由规则修改。规则作者必须仍是管理员。</li>
+        <li>请为自动管理使用独立的自定义组。后台用户编辑器会将这些组显示为只读。</li>
+        <li>批量重算命令默认只读。启用、升级和预览不会主动遍历历史用户或补发奖励。</li>
+        <li>动作失败或规则循环会回滚该次匹配与数据库动作。缺少依赖的规则保留已有快照。</li>
+  lib:
+    group_id: 用户组 ID
+    managed_groups:
+      header: 自动管理的用户组
+      group_item: '<badge></badge> {groupName}'
+      groups_not_editable: 这些组由规则管理，后台用户编辑器不提供手动修改。
